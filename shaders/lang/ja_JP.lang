@@ -1,0 +1,141 @@
+# Project Lumen — 日本語シェーダ設定文字列
+
+# 画質プリセット (Phase 5)
+profile.POTATO=超軽量
+profile.LOW=軽量
+profile.MEDIUM=標準
+profile.HIGH=高画質
+profile.ULTRA=最高画質
+profile.comment=画質とパフォーマンスのプリセットを切り替えます。
+
+# 画面カテゴリ
+screen.LIGHTING=ライティング・影
+screen.LIGHTING.comment=太陽/月影、3D色付き設置ブロック光源、手持ち動的ライトの設定。
+screen.ATMOSPHERE=空・大気
+screen.ATMOSPHERE.comment=解析レイヤー雲および遠景の環付き惑星の設定。
+screen.WATER_PBR=マテリアル・PBR
+screen.WATER_PBR.comment=LabPBR 1.3、バニラ向けAuto-PBR、雨天の水たまり反射の設定。
+screen.POST=ポストプロセス
+screen.POST.comment=AO、ブルーム、自動露出、トーンマッピング、FXAAの設定。
+screen.PERFORMANCE=パフォーマンス調整
+screen.PERFORMANCE.comment=負荷影響の大きい主要項目をまとめた画面。
+
+# ライティング・影
+option.COLORED_BLOCKLIGHT_ENABLE=色付き設置ブロック光源
+option.COLORED_BLOCKLIGHT_ENABLE.comment=64x32x64 3Dボクセルで設置光源の色を伝播します。負荷: 低（VRAM 1.0 MB・L2常駐・sharedメモリ最適化済み）。
+value.COLORED_BLOCKLIGHT_ENABLE.0=OFF
+value.COLORED_BLOCKLIGHT_ENABLE.1=ON
+
+option.DYN_LIGHT_ENABLE=手持ち動的ライト
+option.DYN_LIGHT_ENABLE.comment=両手に持った松明やランタン等の動的ポイントライト。負荷: 低。
+value.DYN_LIGHT_ENABLE.0=OFF
+value.DYN_LIGHT_ENABLE.1=ON
+
+option.DYN_LIGHT_SHADOW=手持ちライト接触影
+option.DYN_LIGHT_SHADOW.comment=手持ち光源による単一4ステップ射影コンタクトシャドウ。負荷: 低〜中。
+value.DYN_LIGHT_SHADOW.0=OFF
+value.DYN_LIGHT_SHADOW.1=ON
+
+option.shadowDistance=シャドウ距離
+option.shadowDistance.comment=実シャドウマップの描画距離。短縮すると影ジオメトリ負荷を削減できます。負荷: 中〜高。
+value.shadowDistance.64.0=64m
+value.shadowDistance.96.0=96m
+value.shadowDistance.128.0=128m
+value.shadowDistance.160.0=160m
+value.shadowDistance.192.0=192m
+
+option.shadowMapResolution=シャドウ解像度
+option.shadowMapResolution.comment=シャドウマップ解像度。1024にすると影ラスタライズとVRAMを1/4に削減できます（歪み補正で手前の影は鮮明）。負荷: 高。
+value.shadowMapResolution.1024=1024
+value.shadowMapResolution.1536=1536
+value.shadowMapResolution.2048=2048
+value.shadowMapResolution.3072=3072
+
+option.SHADOW_PCF_TAPS=シャドウPCFサンプル
+option.SHADOW_PCF_TAPS.comment=2タップにすると地上全ピクセルの影テクスチャ読込を半減できます。負荷: 中。
+value.SHADOW_PCF_TAPS.2=2タップ (軽量)
+value.SHADOW_PCF_TAPS.4=4タップ (標準)
+
+option.ENTITY_SHADOWS=エンティティ影
+option.ENTITY_SHADOWS.comment=Mobやドロップアイテムの影描画。OFFで拠点周辺のCPU影負荷を削減します。負荷: 低〜中。
+value.ENTITY_SHADOWS.0=OFF
+value.ENTITY_SHADOWS.1=ON
+
+option.BLOCK_ENTITY_SHADOWS=ブロックエンティティ影
+option.BLOCK_ENTITY_SHADOWS.comment=チェスト・額縁・看板等の影描画。OFFで倉庫拠点のCPU影負荷を大幅削減します。負荷: 中。
+value.BLOCK_ENTITY_SHADOWS.0=OFF
+value.BLOCK_ENTITY_SHADOWS.1=ON
+
+# 空・大気
+option.CLOUD_ENABLE=多層2D雲
+option.CLOUD_ENABLE.comment=天候連動の積雲・巻雲レイヤー。負荷: 低。
+value.CLOUD_ENABLE.0=OFF
+value.CLOUD_ENABLE.1=ON
+
+option.SKY_PLANET_ENABLE=現世の環付き惑星
+option.SKY_PLANET_ENABLE.comment=オーバーワールド空の3Dレイ・スフィア環付き惑星（1-tapテクスチャ）。負荷: 極低。
+value.SKY_PLANET_ENABLE.0=OFF
+value.SKY_PLANET_ENABLE.1=ON
+
+option.END_PLANET_ENABLE=エンドの環付き惑星
+option.END_PLANET_ENABLE.comment=エンド空の3Dレイ・スフィア環付き惑星（1-tapテクスチャ）。負荷: 極低。
+value.END_PLANET_ENABLE.0=OFF
+value.END_PLANET_ENABLE.1=ON
+
+# マテリアル・PBR
+option.PBR_ENABLE=PBRシェーディング
+option.PBR_ENABLE.comment=GGX鏡面反射・LabPBR・Auto-PBRのマスター切替。負荷: 中。
+value.PBR_ENABLE.0=OFF
+value.PBR_ENABLE.1=ON
+
+option.LABPBR_ENABLE=LabPBR 1.3 対応
+option.LABPBR_ENABLE.comment=リソースパックの法線・スペキュラ・発光マップを読み込みます。負荷: 低〜中。
+value.LABPBR_ENABLE.0=OFF
+value.LABPBR_ENABLE.1=ON
+
+option.AUTO_PBR_ENABLE=バニラ擬似PBR (Auto-PBR)
+option.AUTO_PBR_ENABLE.comment=PBR非対応パックでもバニラ質感から法線と光沢を軽量生成します。負荷: 低。
+value.AUTO_PBR_ENABLE.0=OFF
+value.AUTO_PBR_ENABLE.1=ON
+
+option.PBR_SSR_ENABLE=PBRブロックSSR反射
+option.PBR_SSR_ENABLE.comment=凹凸(法線)・金属光沢・水＆ガラス反射を残したまま、固体PBRブロックへの画面空間反射(SSR)だけを切り替えます。負荷: 中〜高。
+value.PBR_SSR_ENABLE.0=OFF
+value.PBR_SSR_ENABLE.1=ON
+
+option.RAIN_PUDDLES_ENABLE=雨天の濡れ・水たまり
+option.RAIN_PUDDLES_ENABLE.comment=雨天時の濡れ暗色化、水たまり反射、雨粒の波紋。負荷: 低〜中（雨天時のみ）。
+value.RAIN_PUDDLES_ENABLE.0=OFF
+value.RAIN_PUDDLES_ENABLE.1=ON
+
+# ポストプロセス
+option.AO_ENABLE=逆深度曲率AO
+option.AO_ENABLE.comment=28m以内の軽量4-tap環境光遮蔽。負荷: 低〜中。
+value.AO_ENABLE.0=OFF
+value.AO_ENABLE.1=ON
+
+option.BLOOM_ENABLE=半解像度Kawaseブルーム
+option.BLOOM_ENABLE.comment=0.5x解像度で処理するソフトニーHDRブルーム。負荷: 低。
+value.BLOOM_ENABLE.0=OFF
+value.BLOOM_ENABLE.1=ON
+
+option.AUTO_EXPOSURE_ENABLE=自動露出
+option.AUTO_EXPOSURE_ENABLE.comment=平滑化輝度による無フリッカーの明暗順応。負荷: 極小（頂点シェーダ処理）。
+value.AUTO_EXPOSURE_ENABLE.0=OFF
+value.AUTO_EXPOSURE_ENABLE.1=ON
+
+option.TONEMAP_MODE=トーンマッパー
+option.TONEMAP_MODE.comment=ACES Filmic または Troy Sobotka AgX (Punchy) を選択。負荷: 極低。
+value.TONEMAP_MODE.0=ACES
+value.TONEMAP_MODE.1=AgX
+
+option.FXAA_ENABLE=FXAAアンチエイリアス
+option.FXAA_ENABLE.comment=最終パスの軽量エッジ補間アンチエイリアス。負荷: 低。
+value.FXAA_ENABLE.0=OFF
+value.FXAA_ENABLE.1=ON
+
+# Distant Horizons
+option.DH_USE_TEXTURES=DH LODテクスチャ
+option.DH_USE_TEXTURES.comment=DH側のwarped_nylium白縞と追加フェッチを避けるためOFF推奨。負荷: 低。
+value.DH_USE_TEXTURES.0=OFF
+value.DH_USE_TEXTURES.1=ON

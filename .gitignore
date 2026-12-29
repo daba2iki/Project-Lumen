@@ -1,0 +1,22 @@
+# Local development / reference assets (excluded from repository)
+sample_shaders/
+visual_references/
+DESIGN.md
+DESIGN_PHASE*.md
+audits/
+debug_shader.py
+
+# Build artifacts / archives
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,141 @@
+# Project Lumen — English Shader Option Strings
+
+# Quality Presets (Phase 5)
+profile.POTATO=Potato
+profile.LOW=Low
+profile.MEDIUM=Medium
+profile.HIGH=High
+profile.ULTRA=Ultra
+profile.comment=Switches between quality and performance presets.
+
+# Screens
+screen.LIGHTING=Lighting & Shadows
+screen.LIGHTING.comment=Direct shadows, 3D colored placed lights, and handheld dynamic lighting.
+screen.ATMOSPHERE=Sky & Atmosphere
+screen.ATMOSPHERE.comment=Analytic sky clouds and distant celestial bodies.
+screen.WATER_PBR=Materials & PBR
+screen.WATER_PBR.comment=LabPBR 1.3, vanilla Auto-PBR normals/specular, and rain puddles.
+screen.POST=Post-Processing
+screen.POST.comment=Ambient occlusion, bloom, auto-exposure, tone mapping, and FXAA.
+screen.PERFORMANCE=Performance Tuning
+screen.PERFORMANCE.comment=Key performance-impact options grouped together.
+
+# Lighting & Shadows
+option.COLORED_BLOCKLIGHT_ENABLE=Colored Placed Lights
+option.COLORED_BLOCKLIGHT_ENABLE.comment=64x32x64 3D voxel colored blocklight propagation. Performance: Low (1.0 MB L2-resident, shared-memory compute).
+value.COLORED_BLOCKLIGHT_ENABLE.0=OFF
+value.COLORED_BLOCKLIGHT_ENABLE.1=ON
+
+option.DYN_LIGHT_ENABLE=Dynamic Handheld Light
+option.DYN_LIGHT_ENABLE.comment=Dual-hand dynamic point lighting from held torches, lanterns, and lamps. Performance: Low.
+value.DYN_LIGHT_ENABLE.0=OFF
+value.DYN_LIGHT_ENABLE.1=ON
+
+option.DYN_LIGHT_SHADOW=Handheld Contact Shadows
+option.DYN_LIGHT_SHADOW.comment=Single 4-step projective contact shadow for handheld light sources. Performance: Low-Medium.
+value.DYN_LIGHT_SHADOW.0=OFF
+value.DYN_LIGHT_SHADOW.1=ON
+
+option.shadowDistance=Shadow Distance
+option.shadowDistance.comment=Maximum real shadow map coverage distance. Lowering saves shadow geometry cost. Performance: Medium-High.
+value.shadowDistance.64.0=64m
+value.shadowDistance.96.0=96m
+value.shadowDistance.128.0=128m
+value.shadowDistance.160.0=160m
+value.shadowDistance.192.0=192m
+
+option.shadowMapResolution=Shadow Resolution
+option.shadowMapResolution.comment=Shadow map resolution. 1024 cuts shadow rasterization and VRAM to 1/4 while distortion keeps near shadows crisp. Performance: High.
+value.shadowMapResolution.1024=1024
+value.shadowMapResolution.1536=1536
+value.shadowMapResolution.2048=2048
+value.shadowMapResolution.3072=3072
+
+option.SHADOW_PCF_TAPS=Shadow PCF Taps
+option.SHADOW_PCF_TAPS.comment=2-tap cuts shadow texture fetches in half across all sunlit pixels. Performance: Medium.
+value.SHADOW_PCF_TAPS.2=2-tap (Fast)
+value.SHADOW_PCF_TAPS.4=4-tap (Default)
+
+option.ENTITY_SHADOWS=Entity Shadows
+option.ENTITY_SHADOWS.comment=Casts shadows from mobs and dropped items. OFF saves CPU shadow draw calls near bases. Performance: Low-Medium.
+value.ENTITY_SHADOWS.0=OFF
+value.ENTITY_SHADOWS.1=ON
+
+option.BLOCK_ENTITY_SHADOWS=Block Entity Shadows
+option.BLOCK_ENTITY_SHADOWS.comment=Casts shadows from chests, signs, item frames, etc. OFF cuts heavy storage-room CPU shadow load. Performance: Medium.
+value.BLOCK_ENTITY_SHADOWS.0=OFF
+value.BLOCK_ENTITY_SHADOWS.1=ON
+
+# Sky & Atmosphere
+option.CLOUD_ENABLE=Layered 2D Clouds
+option.CLOUD_ENABLE.comment=Analytic cumulus and cirrus clouds with weather blending. Performance: Low.
+value.CLOUD_ENABLE.0=OFF
+value.CLOUD_ENABLE.1=ON
+
+option.SKY_PLANET_ENABLE=Overworld Ringed Planet
+option.SKY_PLANET_ENABLE.comment=3D ray-sphere ringed gas planet in the Overworld sky (1-tap texture). Performance: Very Low.
+value.SKY_PLANET_ENABLE.0=OFF
+value.SKY_PLANET_ENABLE.1=ON
+
+option.END_PLANET_ENABLE=End Ringed Planet
+option.END_PLANET_ENABLE.comment=3D ray-sphere ringed planet in The End sky (1-tap texture). Performance: Very Low.
+value.END_PLANET_ENABLE.0=OFF
+value.END_PLANET_ENABLE.1=ON
+
+# Materials & PBR
+option.PBR_ENABLE=PBR Shading
+option.PBR_ENABLE.comment=Master switch for specular GGX reflections, LabPBR, and Auto-PBR. Performance: Medium.
+value.PBR_ENABLE.0=OFF
+value.PBR_ENABLE.1=ON
+
+option.LABPBR_ENABLE=LabPBR 1.3 Support
+option.LABPBR_ENABLE.comment=Reads resource pack normal/specular/emissive maps (LabPBR 1.3). Performance: Low-Medium.
+value.LABPBR_ENABLE.0=OFF
+value.LABPBR_ENABLE.1=ON
+
+option.AUTO_PBR_ENABLE=Vanilla Auto-PBR
+option.AUTO_PBR_ENABLE.comment=Synthesizes lightweight normals and gloss for vanilla textures without a PBR pack. Performance: Low.
+value.AUTO_PBR_ENABLE.0=OFF
+value.AUTO_PBR_ENABLE.1=ON
+
+option.PBR_SSR_ENABLE=PBR Block SSR
+option.PBR_SSR_ENABLE.comment=Toggles screen-space reflections on solid PBR blocks while keeping LabPBR bumps, metallic gloss, water, and glass reflections. Performance: Medium-High.
+value.PBR_SSR_ENABLE.0=OFF
+value.PBR_SSR_ENABLE.1=ON
+
+option.RAIN_PUDDLES_ENABLE=Rain Wetness & Puddles
+option.RAIN_PUDDLES_ENABLE.comment=Wet surface darkening, puddles, and raindrop ripples during rainfall. Performance: Low-Medium (rain only).
+value.RAIN_PUDDLES_ENABLE.0=OFF
+value.RAIN_PUDDLES_ENABLE.1=ON
+
+# Post-Processing
+option.AO_ENABLE=Curvature AO
+option.AO_ENABLE.comment=4-tap inverse-depth curvature ambient occlusion within 28m. Performance: Low-Medium.
+value.AO_ENABLE.0=OFF
+value.AO_ENABLE.1=ON
+
+option.BLOOM_ENABLE=Half-Res Kawase Bloom
+option.BLOOM_ENABLE.comment=Soft-knee HDR bloom computed at 0.5x resolution. Performance: Low.
+value.BLOOM_ENABLE.0=OFF
+value.BLOOM_ENABLE.1=ON
+
+option.AUTO_EXPOSURE_ENABLE=Auto-Exposure
+option.AUTO_EXPOSURE_ENABLE.comment=Flicker-free temporal exposure adaptation using smoothed brightness. Performance: Negligible (vertex shader).
+value.AUTO_EXPOSURE_ENABLE.0=OFF
+value.AUTO_EXPOSURE_ENABLE.1=ON
+
+option.TONEMAP_MODE=Tone Mapper
+option.TONEMAP_MODE.comment=Select between ACES Filmic and Troy Sobotka AgX (Punchy). Performance: Very Low.
+value.TONEMAP_MODE.0=ACES
+value.TONEMAP_MODE.1=AgX
+
+option.FXAA_ENABLE=FXAA Anti-Aliasing
+option.FXAA_ENABLE.comment=Lightweight single-pass edge anti-aliasing in final output. Performance: Low.
+value.FXAA_ENABLE.0=OFF
+value.FXAA_ENABLE.1=ON
+
+# Distant Horizons
+option.DH_USE_TEXTURES=DH LOD Textures
+option.DH_USE_TEXTURES.comment=Keep OFF to avoid DH warped_nylium side stripes and extra LOD fetches. Performance: Low.
+value.DH_USE_TEXTURES.0=OFF
+value.DH_USE_TEXTURES.1=ON
